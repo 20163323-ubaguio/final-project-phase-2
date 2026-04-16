@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>El Ricon Cafe | Premium Coffee & Pastries</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <nav class="navbar">
+        <div class="logo">EL RICON CAFE</div>
+        <ul class="nav-links">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="menu.html">Menu</a></li>
+            <li><a href="#about">Our Story</a></li>
+            <li><a href="#" class="cart-btn">Cart (0)</a></li>
+        </ul>
+    </nav>
+
+<div class="cart-wrapper">
+    CART <span id="cart-count">0</span>
+</div>
+
+<section id="menu" class="menu-container">
+    <div class="menu-header">
+        <h2>OUR MENU</h2>
+        <p>Curated flavors. Minimalist craft.</p>
+    </div>
+
+    <div class="menu-tabs">
+        <button class="tab-link active" onclick="filterMenu('all', event)">All</button>
+        <button class="tab-link" onclick="filterMenu('coffee', event)">Coffee</button>
+        <button class="tab-link" onclick="filterMenu('meals', event)">Meals</button>
+        <button class="tab-link" onclick="filterMenu('pastries', event)">Pastries</button>
+    </div>
+
+    <div class="menu-grid">
+        <div class="menu-item coffee">
+            <div class="item-info">
+                <h3>Cold Brew Signature</h3>
+                <p>12-hour steep, served over crystal ice.</p>
+            </div>
+            <div class="item-price">₱180</div>
+            <button class="btn-add">+</button>
+        </div>
+
+        <div class="menu-item meals">
+            <div class="item-info">
+                <h3>Truffle Mushroom Pasta</h3>
+                <p>Creamy wild mushroom with white truffle oil.</p>
+            </div>
+            <div class="item-price">₱350</div>
+            <button class="btn-add">+</button>
+        </div>
+
+        <div class="menu-item pastries">
+            <div class="item-info">
+                <h3>Hokkaido Milk Bun</h3>
+                <p>Soft, airy bun with a sweet glaze.</p>
+            </div>
+            <div class="item-price">₱120</div>
+            <button class="btn-add">+</button>
+        </div>
+
+        <div class="menu-item coffee">
+            <div class="item-info">
+                <h3>Flat White</h3>
+                <p>Double shot espresso with micro-foam.</p>
+            </div>
+            <div class="item-price">₱160</div>
+            <button class="btn-add">+</button>
+        </div>
+    </div>
+</section>
+
+<div id="cart-toast" class="cart-toast">Added to tray</div>
+
+<script>
+    // 1. Initialize variables
+    let count = 0;
+    const cartCountElement = document.getElementById('cart-count');
+    const toast = document.getElementById('cart-toast');
+    const addButtons = document.querySelectorAll('.btn-add');
+
+    // 2. Handle Cart Increment & Toast Notification
+    addButtons.forEach(button => {
+        button.addEventListener('click', () => {
+            // Update quantity
+            count++;
+            cartCountElement.innerText = count;
+
+            // Add visual "bump" effect to the badge
+            cartCountElement.classList.add('bump');
+            setTimeout(() => cartCountElement.classList.remove('bump'), 200);
+
+            // Trigger the toast notification
+            toast.classList.add('show');
+            
+            // Remove toast after 2 seconds
+            setTimeout(() => {
+                toast.classList.remove('show');
+            }, 2000);
+        });
+    });
+
+    // 3. Handle Menu Filtering
+    function filterMenu(category, event) {
+        const items = document.querySelectorAll('.menu-item');
+        const buttons = document.querySelectorAll('.tab-link');
+
+        // Update active button styling
+        buttons.forEach(btn => btn.classList.remove('active'));
+        if (event) {
+            event.currentTarget.classList.add('active');
+        }
+
+        // Show/Hide items based on class
+        items.forEach(item => {
+            if (category === 'all' || item.classList.contains(category)) {
+                item.style.display = 'flex';
+            } else {
+                item.style.display = 'none';
+            }
+        });
+    }
+</script>
+
+    <footer>
+        <p>&copy; 2026 EL RICON CAFE. All Rights Reserved.</p>
+    </footer>
+
+</body>
+</html>

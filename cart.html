@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>El Ricon Cafe | Premium Coffee & Pastries</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <nav class="navbar">
+        <div class="logo">EL RICON CAFE</div>
+        <ul class="nav-links">
+            <li><a href="index.html" class="active">Home</a></li>
+            <li><a href="menu.html">Menu</a></li>
+            <li><a href="#about">Our Story</a></li>
+            <li><a href="cart.html" class="active">Cart (0)</a></li>
+        </ul>
+    </nav>
+
+ <section class="cart-page">
+    <div class="cart-container">
+        <div class="cart-items-section">
+            <h2 class="cart-title">YOUR TRAY</h2>
+            <div id="cart-list">
+                <div class="cart-item-row">
+                    <div class="item-details">
+                        <h4>Cold Brew Signature</h4>
+                        <p>Quantity: 1</p>
+                    </div>
+                    <div class="item-price-total">₱180.00</div>
+                </div>
+            </div>
+            
+            <div class="cart-summary-line">
+                <span>Subtotal</span>
+                <span id="subtotal-val">₱180.00</span>
+            </div>
+            <div class="cart-summary-line total">
+                <span>Total</span>
+                <span id="total-val">₱180.00</span>
+            </div>
+        </div>
+
+        <div class="payment-section">
+            <h2 class="cart-title">PAYMENT</h2>
+            <form id="payment-form">
+                <div class="input-group">
+                    <label>Cardholder Name</label>
+                    <input type="text" placeholder="Full Name" required>
+                </div>
+                <div class="input-group">
+                    <label>Card Number</label>
+                    <input type="text" placeholder="0000 0000 0000 0000" required>
+                </div>
+                <div class="input-row">
+                    <div class="input-group">
+                        <label>Expiry</label>
+                        <input type="text" placeholder="MM/YY" required>
+                    </div>
+                    <div class="input-group">
+                        <label>CVV</label>
+                        <input type="password" placeholder="***" required>
+                    </div>
+                </div>
+                <button type="submit" class="pay-btn">Complete Purchase</button>
+            </form>
+        </div>
+    </div>
+</section>
+
+<div id="receipt-modal" class="modal-overlay">
+    <div class="receipt-paper">
+        <div class="receipt-header">
+            <h3>EL RICON CAFE</h3>
+            <p>Baguio City, Philippines</p>
+            <p>Order #7742</p>
+        </div>
+        <hr class="receipt-divider">
+        <div id="receipt-items">
+            </div>
+        <hr class="receipt-divider">
+        <div class="receipt-total">
+            <span>TOTAL PAID</span>
+            <span id="receipt-total-val">₱180.00</span>
+        </div>
+        <p class="thank-you">Thank you for your visit.</p>
+        <button onclick="closeReceipt()" class="btn-close-receipt">Close</button>
+    </div>
+</div>
+
+
+
+    <footer>
+        <p>&copy; 2026 EL RICON CAFE. All Rights Reserved.</p>
+    </footer>
+
+</body>
+</html>
