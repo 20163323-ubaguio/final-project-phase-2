@@ -1,42 +1,49 @@
-let count = 0;
-const cartCountElement = document.getElementById('cart-count');
-const toast = document.getElementById('cart-toast');
-const addButtons = document.querySelectorAll('.btn-add');
+// Initialize tray from storage or empty array
+let tray = JSON.parse(localStorage.getItem('elRiconTray')) || [];
 
-addButtons.forEach(button => {
-    button.addEventListener('click', () => {
-        // 1. Update the number
-        count++;
-        cartCountElement.innerText = count;
-
-        // 2. Add 'bump' animation to the cart badge
-        cartCountElement.classList.add('bump');
-        setTimeout(() => cartCountElement.classList.remove('bump'), 200);
-
-        // 3. Show the indicator toast
-        toast.classList.add('show');
-        
-        // 4. Hide it after 2 seconds
-        setTimeout(() => {
-            toast.classList.remove('show');
-        }, 2000);
-    });
+document.addEventListener('DOMContentLoaded', () => {
+    updateTrayBadge();
+    setupMenuListeners();
 });
 
-// Existing filter function
-function filterMenu(category) {
-    const items = document.querySelectorAll('.menu-item');
-    const buttons = document.querySelectorAll('.tab-link');
-
-    buttons.forEach(btn => btn.classList.remove('active'));
-    event.target.classList.add('active');
-
-    items.forEach(item => {
-        if (category === 'all' || item.classList.contains(category)) {
-            item.style.display = 'flex';
+// Update the Cart (0) text in the navbar
+function updateTrayBadge() {
+    const badges = document.querySelectorAll('#cart-count, .nav-links a[href="cart.html"]');
+    badges.forEach(badge => {
+        if (badge.id === 'cart-count') {
+            badge.innerText = tray.length;
         } else {
-            item.style.display = 'none';
+            badge.innerText = `Cart (${tray.length})`;
         }
     });
 }
 
+// Setup "+" buttons on the menu page
+function setupMenuListeners() {
+    const addButtons = document.querySelectorAll('.btn-add');
+    addButtons.forEach(btn => {
+        btn.addEventListener('click', (e) => {
+            const card = e.target.closest('.menu-item');
+            const item = {
+                id: Date.now() + Math.random(),
+                name: card.querySelector('h3').innerText,
+                price: parseFloat(card.querySelector('.item-price').innerText.replace('₱', '')),
+                image: card.querySelector('img').src
+            };
+            addToTray(item);
+        });
+    });
+}
+
+function addToTray(item) {
+    tray.push(item);
+    localStorage.setItem('elRiconTray', JSON.stringify(tray));
+    updateTrayBadge();
+    
+    // Show the "Added to tray" toast
+    const toast = document.getElementById('cart-toast');
+    if (toast) {
+        toast.classList.add('show');
+        setTimeout(() => toast.classList.remove('show'), 2000);
+    }
+}

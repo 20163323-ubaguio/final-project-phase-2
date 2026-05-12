@@ -2,20 +2,37 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>El Ricon Cafe | Premium Coffee & Pastries</title>
-    <link rel="stylesheet" href="style.css">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>El Rincon Cafe | Premium Coffee & Pastries</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="style.css" href="script.js">
+    <script src="script.js" defer></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800;900&display=swap" rel="stylesheet">
 </head>
 <body>
 
-    <nav class="navbar">
-        <div class="logo">EL RICON CAFE</div>
-        <ul class="nav-links">
-            <li><a href="index.html" class="active">Home</a></li>
-            <li><a href="menu.html">Menu</a></li>
-            <li><a href="#about">Our Story</a></li>
-            <li><a href="cart.html" class="active">Cart (0)</a></li>
-        </ul>
+    <nav class="navbar navbar-expand-lg fixed-top bg-white border-bottom">
+        <div class="container-fluid px-lg-5">
+            <a class="navbar-brand logo-container" href="index.html">
+                <img src="Logo.png" alt="El Ricon Logo" class="nav-logo-img">
+                <span class="logo-text">El Rincon Cafe</span>
+            </a>
+            <button class="navbar-toggler border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto nav-links">
+                    <li class="nav-item"><a href="index.html" class="nav-link">Home</a></li>
+                    <li class="nav-item"><a href="menu.html" class="nav-link">Menu</a></li>
+                    <li class="nav-item"><a href="story.html" class="nav-link">Our Story</a></li>
+                    <li class="nav-item">
+                        <a href="cart.html" class="nav-link active">
+                            Cart (<span id="cart-count">0</span>)
+                        </a>
+                    </li>
+                </ul>
+            </div>
+        </div>
     </nav>
 
  <section class="cart-page">
@@ -42,58 +59,131 @@
             </div>
         </div>
 
-        <div class="payment-section">
-            <h2 class="cart-title">PAYMENT</h2>
+       <div class="payment-section">
+            <h2 class="cart-title">CHECKOUT</h2>
+            
+            <div class="method-toggle">
+                <label class="method-option">
+                    <input type="radio" name="order-type" value="pickup" checked>
+                    <span class="custom-radio">Store Pick-up</span>
+                </label>
+                <label class="method-option">
+                    <input type="radio" name="order-type" value="delivery">
+                    <span class="custom-radio">Delivery</span>
+                </label>
+            </div>
+
             <form id="payment-form">
                 <div class="input-group">
-                    <label>Cardholder Name</label>
-                    <input type="text" placeholder="Full Name" required>
+                    <label>Full Name</label>
+                    <input type="text" placeholder="First and Last Name" required>
                 </div>
                 <div class="input-group">
-                    <label>Card Number</label>
-                    <input type="text" placeholder="0000 0000 0000 0000" required>
+                    <label>Phone Number</label>
+                    <input type="text" placeholder="09XX XXX XXXX" required>
                 </div>
-                <div class="input-row">
+
+                <div id="delivery-fields" style="display: none;">
                     <div class="input-group">
-                        <label>Expiry</label>
-                        <input type="text" placeholder="MM/YY" required>
+                        <label>Delivery Address</label>
+                        <input type="text" placeholder="House #, Street, Barangay" class="delivery-input">
                     </div>
                     <div class="input-group">
-                        <label>CVV</label>
-                        <input type="password" placeholder="***" required>
+                        <label>Nearest Landmark</label>
+                        <input type="text" placeholder="e.g. Near Baguio Cathedral" class="delivery-input">
                     </div>
                 </div>
+
+                <hr class="form-divider">
+
+                <div class="input-group">
+                    <label>Payment Method</label>
+                    <select id="payment-method-selector" class="form-select">
+                        <option value="cash">Cash (on Delivery/Pickup)</option>
+                        <option value="gcash">GCash</option>
+                        <option value="maya">Maya</option>
+                        <option value="card">Debit / Credit Card</option>
+                    </select>
+                </div>
+
+                <div id="card-info-fields" style="display: none;" class="card-details-container">
+                    <div class="input-group">
+                        <label>Card Number</label>
+                        <input type="text" placeholder="0000 0000 0000 0000" class="card-input">
+                    </div>
+                    <div class="input-row">
+                        <div class="input-group">
+                            <label>Expiry</label>
+                            <input type="text" placeholder="MM/YY" class="card-input">
+                        </div>
+                        <div class="input-group">
+                            <label>CVV</label>
+                            <input type="password" placeholder="***" class="card-input">
+                        </div>
+                    </div>
+                </div>
+
                 <button type="submit" class="pay-btn">Complete Purchase</button>
             </form>
         </div>
     </div>
 </section>
-
-<div id="receipt-modal" class="modal-overlay">
-    <div class="receipt-paper">
-        <div class="receipt-header">
-            <h3>EL RICON CAFE</h3>
-            <p>Baguio City, Philippines</p>
-            <p>Order #7742</p>
-        </div>
-        <hr class="receipt-divider">
-        <div id="receipt-items">
-            </div>
-        <hr class="receipt-divider">
-        <div class="receipt-total">
-            <span>TOTAL PAID</span>
-            <span id="receipt-total-val">₱180.00</span>
-        </div>
-        <p class="thank-you">Thank you for your visit.</p>
-        <button onclick="closeReceipt()" class="btn-close-receipt">Close</button>
-    </div>
-</div>
-
-
-
     <footer>
-        <p>&copy; 2026 EL RICON CAFE. All Rights Reserved.</p>
+        <p>&copy; 2026 EL RINCON CAFE. All Rights Reserved.</p>
     </footer>
 
 </body>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        // Select all cart items
+        const cartContainer = document.querySelector('.cart-container');
+
+        cartContainer.addEventListener('click', (e) => {
+            const itemRow = e.target.closest('.cart-item');
+            if (!itemRow) return;
+
+            const qtyElement = itemRow.querySelector('.quantity');
+            const pricePerUnit = parseFloat(itemRow.querySelector('.unit-price').innerText);
+            let currentQty = parseInt(qtyElement.innerText);
+
+            // 1. ADD ITEM
+            if (e.target.classList.contains('btn-plus')) {
+                currentQty++;
+                qtyElement.innerText = currentQty;
+                updateItemTotal(itemRow, currentQty, pricePerUnit);
+            }
+
+            // 2. REDUCE ITEM (Don't let it go below 1)
+            if (e.target.classList.contains('btn-minus')) {
+                if (currentQty > 1) {
+                    currentQty--;
+                    qtyElement.innerText = currentQty;
+                    updateItemTotal(itemRow, currentQty, pricePerUnit);
+                }
+            }
+
+            // 3. REMOVE ITEM
+            if (e.target.classList.contains('btn-remove')) {
+                if (confirm("Remove this item from your cart?")) {
+                    itemRow.remove();
+                    updateGrandTotal();
+                }
+            }
+        });
+
+        function updateItemTotal(row, qty, price) {
+            const totalElement = row.querySelector('.item-total');
+            totalElement.innerText = (qty * price).toFixed(2);
+            updateGrandTotal();
+        }
+
+        function updateGrandTotal() {
+            // Logic to sum up all .item-total elements and update the Checkout button
+            let grandTotal = 0;
+            document.querySelectorAll('.item-total').forEach(el => {
+                grandTotal += parseFloat(el.innerText);
+            });
+            document.getElementById('grand-total').innerText = grandTotal.toFixed(2);
+        }
+    </script>
 </html>
